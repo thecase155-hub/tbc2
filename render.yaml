@@ -1,0 +1,19 @@
+# Render Blueprint – เว็บ TBC School (ฐานข้อมูลใช้ Neon/PostgreSQL ภายนอก ใส่ใน DATABASE_URL)
+services:
+  - type: web
+    name: tbc-school
+    runtime: node
+    plan: free            # ทดลองใช้ฟรี (เว็บหลับเมื่อไม่มีคนใช้ 15 นาที) – ใช้งานจริงเปลี่ยนเป็นแผนเสียเงิน
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DEV_EMAIL
+        sync: false
+      - key: DEV_PASSWORD
+        sync: false
